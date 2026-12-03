@@ -29,8 +29,9 @@ def voorspel_met_cascade(tekst):
     if confidence < DREMPEL:
         #volgende regel zal je de LLM laten werkenipv lokaal omdat de confidence onder 0.8 zit
         antwoord = voorspel_met_taalmodel(tekst) 
-        return {"antwoord": antwoord, "door": "LLM", "confidence": confidence}
-    return {"antwoord": antwoord, "door": "lokaal", "confidence": confidence}
+        return {"sentiment": antwoord, "door": "LLM", "confidence": confidence}
+    return {"sentiment": antwoord, "door": "lokaal", "confidence": confidence}
+# dictionary moet sentiment bevatten want evalueer zoekt naar deze key voor het antwoord
 
 
 evalueer(voorspel_met_cascade, "moeilijke_berichten.csv")    
