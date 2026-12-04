@@ -29,7 +29,10 @@ def lees_met_prompt(tekst):
         print("  Google antwoordt niet: 20 seconden wachten")
         time.sleep(20)
         return lees_met_prompt(tekst)
-    return json.loads(antwoord.choices[0].message.content)
+    tekst_antwoord = antwoord.choices[0].message.content # antwoord van de LLM, met ```json errond
+    begin = tekst_antwoord.find("{") # eerste {
+    einde = tekst_antwoord.rfind("}") # laatste }
+    return json.loads(tekst_antwoord[begin:einde + 1]) # alleen de JSON eruit knippen en lezen
 
 
 evalueer(lees_met_prompt)
