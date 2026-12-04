@@ -1,13 +1,16 @@
 // De webpagina van labo 1. Ze stuurt het bericht naar jouw API, één keer per aanpak,
 // en toont de antwoorden naast elkaar.
 
-// Mini-oefening: vraag aan de API wat één aanpak van deze tekst vindt.
-// De URL is bijvoorbeeld /regel?tekst=Mijn%20fiets%20is%20kapot
-// Het antwoord is JSON, bijvoorbeeld {"sentiment": "negatief"}.
-async function vraagSentiment(aanpak, tekst) {
   // TODO: vul aan met fetch()
-}
+// Mini-oefening: vraag aan de API wat één aanpak van deze tekst vindt.
+async function vraagSentiment(aanpak, tekst) {
+  // De URL is bijvoorbeeld /regel?tekst=Mijn%20fiets%20is%20kapot
+  const antwoord = await fetch(`/${aanpak}?tekst=${encodeURIComponent(tekst)}`);
+  // Het antwoord is JSON, bijvoorbeeld {"sentiment": "negatief"}.
+  const data = await antwoord.json();
 
+  return data.sentiment;
+}
 // ---------- Vanaf hier hoef je niets te wijzigen ----------
 
 const formulier = document.querySelector("#formulier");
