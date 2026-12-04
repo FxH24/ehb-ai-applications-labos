@@ -38,8 +38,16 @@ def lees_ticket(tekst):
     # Jouw beurt:
     # 1. Laat de LLM het ticket lezen in de vorm van Indeling,
     #    met llm.chat.completions.parse, zoals in labo-2.
+    antwoord = llm.chat.completions.parse(
+        model=MODEL,
+        messages=[{"role": "user", "content": "Lees dit helpdeskticket.\n\n" + tekst}],
+        response_format=Indeling,
+    )
+    indeling = antwoord.choices[0].message.parsed 
     # 2. Lees de nummers met zoek (klantnummer: K12345,
     #    factuurnummer: F2026-1234).
+    klantnummer = zoek(r"K\d{5}", tekst) 
+    factuurnummer = zoek(r"F\d{4}-\d{4}", tekst)  
+    
     # 3. Geef Kenmerken terug.
-    return Kenmerken(categorie=None, taal=None,
-                     klantnummer=None, factuurnummer=None)
+    return Kenmerken(categorie=indeling.categorie, taal=indeling.taal,klantnummer=klantnummer, factuurnummer=factuurnummer)
