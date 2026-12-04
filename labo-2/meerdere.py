@@ -10,6 +10,27 @@ from structured_output import MODEL, llm
 # Schrijf hier een PROMPT en een SCHEMA, zoals in
 # structured_output.py, met een veld categorieen: een lijst
 # van categorieën, in de volgorde waarin ze in het ticket staan.
+PROMPT = """Lees dit helpdeskticket.
+Geef JSON met één veld:
+- categorieen: een lijst met alle categorieën waarover het ticket gaat,
+  in de volgorde waarin ze in het ticket staan.
+  Kies uit: facturatie, levering, defect, account, verhuur.
+
+Ticket: """
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "categorieen": {
+            "type": "array",  # een lijst
+            "items": {        # elk element van de lijst is een van deze vijf
+                "type": "string",
+                "enum": ["facturatie", "levering", "defect", "account", "verhuur"],
+            },
+        },
+    },
+    "required": ["categorieen"],
+}
 
 
 def lees_meerdere(tekst):
