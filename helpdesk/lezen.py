@@ -16,8 +16,8 @@ MODEL = "gemini-3.5-flash-lite"
 # (facturatie, levering, defect, account, verhuur). Voeg ook
 # taal toe: nl of fr.
 class Indeling(BaseModel):
-    categorie: str
-
+    categorie: Literal["facturatie", "levering", "defect", "account", "verhuur"]  
+    taal: Literal["nl", "fr"]                                                     
 
 # Wat de app over een ticket te weten komt.
 class Kenmerken(BaseModel):
