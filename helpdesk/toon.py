@@ -44,6 +44,9 @@ def bepaal_toon(tekst):
     confidence = round(max(positief, 1 - positief), 2)
     # Jouw beurt: is de confidence lager dan DREMPEL, laat dan
     # vraag_llm beslissen, met door="LLM".
+    if confidence < DREMPEL:                                  # twijfelt het model?
+        toon = vraag_llm(tekst)                               # dan beslist de LLM
+        return Toon(toon=toon, door="LLM", confidence=confidence)
     toon = "negatief"
     if positief > 0.5:
         toon = "positief"
