@@ -22,8 +22,12 @@ def kans_positief(tekst):
     # Jouw beurt: vraag het sentimentmodel de kans voor elk
     # aantal sterren (top_k=None), en tel de kansen voor
     # "4 stars" en "5 stars" op.
-    return 0.5
-
+    kansen = model(tekst, top_k=None)
+    positief = 0
+    for item in kansen:
+        if item["label"] in ["4 stars", "5 stars"]:
+            positief += item["score"]
+    return positief
 
 def vraag_llm(tekst):
     vraag = "Is dit bericht positief of negatief? "
