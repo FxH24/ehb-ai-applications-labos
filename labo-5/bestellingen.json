@@ -1,0 +1,37 @@
+[
+  {
+    "bestelnummer": "VB482913",
+    "klantnummer": "K20877",
+    "status": "geleverd",
+    "leverdatum": "2026-12-01",
+    "artikels": ["fietsslot", "regenhoes"]
+  },
+  {
+    "bestelnummer": "VB518204",
+    "klantnummer": "K19407",
+    "status": "verzonden",
+    "leverdatum": "2026-12-04",
+    "artikels": ["fietshelm"]
+  },
+  {
+    "bestelnummer": "VB530771",
+    "klantnummer": "K20311",
+    "status": "vertraagd",
+    "leverdatum": "2026-12-11",
+    "artikels": ["e-bike batterij 500 Wh"]
+  },
+  {
+    "bestelnummer": "VB541090",
+    "klantnummer": "K19407",
+    "status": "nog niet verzonden",
+    "leverdatum": "2026-12-08",
+    "artikels": ["kinderzitje", "fietstas"]
+  },
+  {
+    "bestelnummer": "VB502236",
+    "klantnummer": "K21950",
+    "status": "geannuleerd",
+    "leverdatum": null,
+    "artikels": ["bakfietshoes"]
+  }
+]
